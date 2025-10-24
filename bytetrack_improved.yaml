@@ -1,0 +1,16 @@
+# ByteTrack improved config for better persistence across occlusions
+# Increases track buffer and adjusts thresholds to reduce ID switches
+
+tracker_type: bytetrack
+track_high_thresh: 0.5      # High confidence detection threshold
+track_low_thresh: 0.1       # Low confidence detection threshold (lower = keep more)
+new_track_thresh: 0.6       # Threshold for creating new tracks (higher = more conservative)
+track_buffer: 60            # Frames to keep lost tracks before deletion (increased from default ~30)
+match_thresh: 0.8           # IoU threshold for matching (lower = more lenient matching)
+fuse_score: True            # Fuse detection score with IoU for matching
+
+# Notes:
+# - track_buffer: larger value means tracker remembers "lost" objects longer
+# - track_low_thresh: lower value helps maintain tracks during brief occlusions
+# - new_track_thresh: higher value reduces creating new IDs for existing objects
+# - match_thresh: balance between accepting matches and creating new tracks

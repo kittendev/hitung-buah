@@ -1,0 +1,23 @@
+# BoT-SORT config - ByteTrack + ReID + camera motion compensation
+# Best for scenarios with occlusions, camera movement, and re-appearing objects
+
+tracker_type: botsort
+track_high_thresh: 0.5
+track_low_thresh: 0.1
+new_track_thresh: 0.6
+track_buffer: 60
+match_thresh: 0.8
+fuse_score: True
+
+# BoT-SORT specific parameters
+with_reid: False              # Disable ReID for now (requires additional model download)
+# model: osnet_x0_25.pt       # ReID model (uncomment if with_reid=True)
+gmc_method: sparseOptFlow     # Camera motion compensation: sparseOptFlow, orb, ecc, or None
+proximity_thresh: 0.5         # Spatial proximity threshold
+appearance_thresh: 0.25       # ReID appearance similarity threshold (lower = stricter)
+
+# Notes:
+# - with_reid: enables visual appearance matching for re-identification
+# - gmc_method compensates for camera movement to improve tracking
+# - appearance_thresh: uses visual features to re-identify objects across gaps
+# - Best for complex scenarios with frequent occlusions

@@ -1,0 +1,99 @@
+===============================================
+   🍎 APLIKASI HITUNG APEL - PANDUAN CEPAT
+===============================================
+
+📌 CARA PAKAI (Sangat Mudah!)
+------------------------------
+
+1. INSTALL (cukup 1x saja)
+   
+   Buka Command Prompt, ketik:
+   
+   python -m pip install -r requirements.txt
+   
+   Tunggu sampai selesai (±3 menit)
+
+
+2. JALANKAN APLIKASI
+   
+   Ketik:
+   
+   python count_golden.py --video videos/apel/1.mp4
+   
+   (Ganti "videos/apel/1.mp4" dengan path video kamu)
+
+
+3. LIHAT HASIL
+   
+   Hasilnya akan tampil seperti ini:
+   
+   🎯 HASIL AKHIR: 19 apel
+   
+   ✅ Selesai!
+
+
+===============================================
+   💡 PENJELASAN HASIL
+===============================================
+
+Aplikasi akan menampilkan 2 angka:
+
+• Deteksi Awal: 48
+  (Berapa kali AI melihat apel - biasa lebih banyak)
+
+• 🎯 HASIL AKHIR: 19 apel
+  (Jumlah BENAR setelah dibersihkan dari duplikat)
+
+❗ YANG BENAR ADALAH: HASIL AKHIR (19 apel)
+
+
+===============================================
+   🔧 KALAU HASILNYA KURANG TEPAT
+===============================================
+
+📉 Hasil Terlalu Kecil? (Misal harusnya 10 tapi hasil 6)
+
+   Solusi: Mode "lebih sensitif"
+   
+   python count_golden.py --video videos/apel/2.mp4 --merge-gap 40 --merge-dist 100
+
+
+📈 Hasil Terlalu Besar? (Misal harusnya 10 tapi hasil 15)
+
+   Solusi: Mode "lebih ketat"
+   
+   python count_golden.py --video videos/apel/1.mp4 --merge-gap 120 --merge-dist 250
+
+
+===============================================
+   ❓ PERTANYAAN UMUM
+===============================================
+
+Q: Berapa lama prosesnya?
+A: Video 1 menit = sekitar 1.5-2 menit
+
+Q: Perlu internet?
+A: Tidak, setelah install bisa offline
+
+Q: File hasilnya dimana?
+A: Cek folder "results/" - ada file CSV
+
+Q: Video gelap/buram hasilnya salah?
+A: Tambahkan --min-conf 0.35
+
+
+===============================================
+   📞 BUTUH BANTUAN?
+===============================================
+
+Cek:
+✅ Sudah install? (pip install -r requirements.txt)
+✅ Path video benar?
+✅ Python versi 3.8+? (ketik: python --version)
+
+Lihat detail lengkap di README.md
+
+
+===============================================
+Dibuat dengan ❤️ menggunakan YOLO11 + Python
+===============================================
